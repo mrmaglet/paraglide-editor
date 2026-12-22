@@ -11,9 +11,10 @@ import { inputClass } from "./FormatEditor.tsx";
 /**
  * The preview's controls: a test value for each of the key's variables, which
  * drives the preview under every language (see PreviewLine, which shares its
- * icon and colour): a stepper for counts (so plural forms can be clicked
- * through), a list for select values, a date picker for dates. Apart from it,
- * folded: how the app calls the message, and derived variables in words.
+ * icon): a stepper for counts (so plural forms can be clicked
+ * through), a list for select values, a date picker for dates. Then, folded:
+ * how the app calls the message, and derived variables in words. Two sections
+ * of a `settings-group`; nothing for a key without variables.
  */
 export function VariablesPanel(props: {
   entryKey: string;
@@ -29,47 +30,50 @@ export function VariablesPanel(props: {
   const headingId = useId();
   const codeId = useId();
 
-  if (variables.length === 0) {
-    return <p className="rounded-lg border border-dashed border-separator px-3 py-2 text-xs text-muted">{m["vars.none"]({ brace: "{" })}</p>;
-  }
+  if (variables.length === 0) return null;
 
   return (
-    <div className="flex flex-col gap-2 text-sm">
-      <section aria-labelledby={headingId} className="preview-surface rounded-lg border px-3 py-3">
-        <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1">
-          <h2 id={headingId} className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent-soft-foreground">
-            <Eye className="size-4" />
+    <>
+      <section aria-labelledby={headingId}>
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+          <h2 id={headingId} className="inline-flex items-center gap-1 text-sm font-medium">
+            <Eye className="size-3.5 text-muted" />
             {m["preview.label"]()}
           </h2>
           <p className="text-xs text-muted">{m["preview.hint"]()}</p>
         </div>
-        <div className="flex flex-wrap gap-x-5 gap-y-2">
+        <div className="mt-2 flex flex-wrap gap-3">
           {variables.map((v) => (
-            <div key={v.name} className="flex items-center gap-2">
-              <span className="var-token">{`{${v.name}}`}</span>
-              <span className="text-xs text-muted">{typeLabel(v)}</span>
+            <div key={v.name} className="flex w-48 flex-col gap-1">
+              <span className="text-[11px] text-muted">
+                <span className="var-token">{`{${v.name}}`}</span> {typeLabel(v)}
+              </span>
               <TestValue info={v} value={values[v.name]} onValue={(value) => onValue(v.name, value)} />
             </div>
           ))}
         </div>
       </section>
 
-      <div className="text-xs">
+      <section aria-labelledby={`${codeId}-heading`}>
         {/* Copy sits beside the toggle, so the code can be copied without unfolding it. */}
-        <div className="flex items-center justify-between gap-2 px-1">
-          <button
-            type="button"
-            aria-expanded={codeOpen}
-            aria-controls={codeId}
-            onClick={() => setCodeOpen(!codeOpen)}
-            className="inline-flex items-center gap-1 rounded py-0.5 pr-1 text-muted hover:text-foreground"
-          >
-            <ChevronDown className={`size-3.5 transition-transform ${codeOpen ? "" : "-rotate-90"}`} />
-            {derived.length > 0 ? m["vars.code_and_derived"]() : m["vars.code"]()}
-          </button>
-          <CopyButton text={code} />
+        <div className="flex items-center justify-between gap-2">
+          <h2 className="text-sm font-medium">
+            <button
+              type="button"
+              aria-expanded={codeOpen}
+              aria-controls={codeId}
+              onClick={() => setCodeOpen(!codeOpen)}
+              className="inline-flex items-center gap-1 rounded pr-1 text-left"
+            >
+              <ChevronDown className={`size-3.5 text-muted transition-transform ${codeOpen ? "" : "-rotate-90"}`} />
+              <span id={`${codeId}-heading`}>{derived.length > 0 ? m["vars.code_and_derived"]() : m["vars.code"]()}</span>
+            </button>
+          </h2>
+          <span className="text-xs">
+            <CopyButton text={code} />
+          </span>
         </div>
-        <div id={codeId} hidden={!codeOpen} className="mt-1.5 space-y-2 rounded-lg border border-separator px-3 py-2">
+        <div id={codeId} hidden={!codeOpen} className="mt-2 space-y-2 text-xs">
           <code className="block font-mono break-words">{code}</code>
           {derived.length > 0 && (
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-muted" title={m["vars.derived_hint"]()}>
@@ -82,8 +86,8 @@ export function VariablesPanel(props: {
             </div>
           )}
         </div>
-      </div>
-    </div>
+      </section>
+    </>
   );
 }
 
@@ -117,8 +121,8 @@ function TestValue(props: { info: VariableInfo; value: unknown; onValue: (value:
     case "number": {
       const n = typeof value === "number" ? value : Number(value) || 0;
       return (
-        <span className="inline-flex items-center rounded-md border border-field-border bg-field">
-          <button type="button" className="px-2 text-muted hover:text-foreground" onClick={() => onValue(n - 1)} aria-label={`${label} −1`}>
+        <span className="flex h-8 items-center overflow-hidden rounded-field border border-field-border bg-field">
+          <button type="button" className="h-full bg-default px-3 hover:bg-default-hover" onClick={() => onValue(n - 1)} aria-label={`${label} −1`}>
             −
           </button>
           <input
@@ -127,9 +131,9 @@ function TestValue(props: { info: VariableInfo; value: unknown; onValue: (value:
             value={String(n)}
             onChange={(e) => onValue(e.target.value === "" ? 0 : Number(e.target.value))}
             aria-label={label}
-            className="h-7 w-16 bg-transparent text-center text-sm tabular-nums outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none"
+            className="h-full min-w-0 flex-1 bg-transparent text-center text-sm tabular-nums outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none"
           />
-          <button type="button" className="px-2 text-muted hover:text-foreground" onClick={() => onValue(n + 1)} aria-label={`${label} +1`}>
+          <button type="button" className="h-full bg-default px-3 hover:bg-default-hover" onClick={() => onValue(n + 1)} aria-label={`${label} +1`}>
             +
           </button>
         </span>
@@ -139,8 +143,8 @@ function TestValue(props: { info: VariableInfo; value: unknown; onValue: (value:
       const values = info.type.values;
       const current = String(value ?? "");
       return (
-        <span className="inline-flex items-center gap-1">
-          <select aria-label={label} value={values.includes(current) ? current : "__other"} onChange={(e) => onValue(e.target.value === "__other" ? "" : e.target.value)} className={`${inputClass} h-7 w-auto`}>
+        <span className="flex items-center gap-1">
+          <select aria-label={label} value={values.includes(current) ? current : "__other"} onChange={(e) => onValue(e.target.value === "__other" ? "" : e.target.value)} className={inputClass}>
             {values.map((v) => (
               <option key={v} value={v}>
                 {v}
@@ -148,7 +152,7 @@ function TestValue(props: { info: VariableInfo; value: unknown; onValue: (value:
             ))}
             <option value="__other">…</option>
           </select>
-          {!values.includes(current) && <input aria-label={label} value={current} onChange={(e) => onValue(e.target.value)} className={`${inputClass} h-7 w-20`} />}
+          {!values.includes(current) && <input aria-label={label} value={current} onChange={(e) => onValue(e.target.value)} className={inputClass} />}
         </span>
       );
     }
@@ -156,9 +160,9 @@ function TestValue(props: { info: VariableInfo; value: unknown; onValue: (value:
       const d = new Date(String(value ?? ""));
       const pad = (x: number) => String(x).padStart(2, "0");
       const local = Number.isNaN(d.getTime()) ? "" : `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
-      return <input type="datetime-local" aria-label={label} value={local} onChange={(e) => e.target.value && onValue(new Date(e.target.value).toISOString())} className={`${inputClass} h-7 w-auto`} />;
+      return <input type="datetime-local" aria-label={label} value={local} onChange={(e) => e.target.value && onValue(new Date(e.target.value).toISOString())} className={inputClass} />;
     }
     default:
-      return <input aria-label={label} value={String(value ?? "")} onChange={(e) => onValue(e.target.value)} className={`${inputClass} h-7 w-32`} />;
+      return <input aria-label={label} value={String(value ?? "")} onChange={(e) => onValue(e.target.value)} className={inputClass} />;
   }
 }

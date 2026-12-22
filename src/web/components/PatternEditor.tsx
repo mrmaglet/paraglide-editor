@@ -153,7 +153,7 @@ export function PatternEditor(
 
   const shared = `${sizeClassName} whitespace-pre-wrap break-words leading-relaxed`;
   return (
-    <div className={`relative rounded-md border ${boxClassName}`}>
+    <div className={`relative rounded-field border ${boxClassName}`}>
       <div aria-hidden className={`pointer-events-none absolute inset-0 overflow-hidden text-field-foreground ${shared}`}>
         <Highlight text={value} known={known} writing={writing} mistakes={Boolean(rest["aria-invalid"])} />
         {"​"}

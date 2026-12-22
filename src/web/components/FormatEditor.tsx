@@ -1,5 +1,5 @@
 import { useId, useMemo, useState, type ReactNode } from "react";
-import { Button } from "@heroui/react";
+import { Button, Checkbox } from "@heroui/react";
 import { nodeToText, parsePlaceholder, type Annotation } from "../../shared/text.ts";
 import { formatWith } from "../../shared/evaluate.ts";
 import { RELATIVE_TIME_UNITS } from "../../shared/message.ts";
@@ -80,7 +80,7 @@ export function FormatEditor(props: {
     <div className="w-[26rem] max-w-[calc(100vw-2rem)] space-y-3 p-1 text-sm">
       <p className="font-medium">{m["format.title"]({ name: `{${name}}` })}</p>
 
-      <div className="flex flex-wrap gap-1" role="radiogroup" aria-label={m["format.title"]({ name })}>
+      <div className="dense flex flex-wrap gap-1" role="radiogroup" aria-label={m["format.title"]({ name })}>
         {FORMAT_KINDS.map((k) => (
           <button
             key={k}
@@ -88,9 +88,8 @@ export function FormatEditor(props: {
             role="radio"
             aria-checked={k === kind}
             onClick={() => setKind(k)}
-            className={`rounded-full border px-2.5 py-0.5 text-xs transition-colors ${
-              k === kind ? "border-accent bg-accent text-accent-foreground" : "border-separator hover:bg-default"
-            }`}
+            data-selected={k === kind}
+            className="toggle-button toggle-button--sm"
           >
             {KIND_LABEL[k]()}
           </button>
@@ -182,10 +181,9 @@ export function FormatEditor(props: {
                 options={(["auto", "always", "exceptZero", "never"] as const).map((s) => ({ value: s, label: m[`format.sign_${s}`]() }))}
               />
             </Field>
-            <label className="col-span-2 flex items-center gap-2 text-xs">
-              <input type="checkbox" checked={opt("useGrouping") !== "false"} onChange={(e) => set("useGrouping", e.target.checked ? undefined : "false")} />
+            <Check className="col-span-2" isSelected={opt("useGrouping") !== "false"} onChange={(on) => set("useGrouping", on ? undefined : "false")}>
               {m["format.grouping"]()}
-            </label>
+            </Check>
           </>
         )}
 
@@ -233,11 +231,9 @@ export function FormatEditor(props: {
                 options={(["long", "short", "narrow"] as const).map((s) => ({ value: s, label: safeRelative(locale, 3, "month", s) }))}
               />
             </Field>
-            <label className="col-span-2 flex items-center gap-2 text-xs">
-              <input type="checkbox" checked={opt("numeric") === "auto"} onChange={(e) => set("numeric", e.target.checked ? "auto" : undefined)} />
-              {m["format.rt_numeric"]()}
-              <span className="text-muted">· {safeRelative(locale, 1, "day", "long", "auto")}</span>
-            </label>
+            <Check className="col-span-2" isSelected={opt("numeric") === "auto"} onChange={(on) => set("numeric", on ? "auto" : undefined)}>
+              {m["format.rt_numeric"]()} <span className="text-muted">· {safeRelative(locale, 1, "day", "long", "auto")}</span>
+            </Check>
           </>
         )}
 
@@ -248,7 +244,7 @@ export function FormatEditor(props: {
       </div>
 
       {/* Try it: a test value, and what each language shows. */}
-      <div className="rounded-lg bg-surface-secondary p-2.5">
+      <div className="surface-inset rounded-lg p-2.5">
         <div className="flex items-end gap-3">
           <Field label={m["format.test_value"]()} className="w-40 shrink-0">
             <input type={inputType(kind)} step="any" value={test} onChange={(e) => setTest(e.target.value)} className={inputClass} />
@@ -295,12 +291,11 @@ export function FormatEditor(props: {
 
       <div className="flex items-center gap-2 border-t border-separator pt-2.5">
         {locales.length > 1 && (
-          <label className="flex items-center gap-2 text-xs">
-            <input type="checkbox" checked={everyLanguage} onChange={(e) => setEveryLanguage(e.target.checked)} />
+          <Check isSelected={everyLanguage} onChange={setEveryLanguage}>
             {m["format.apply_all"]()}
-          </label>
+          </Check>
         )}
-        <Button size="sm" variant="ghost" className="ml-auto" onPress={onCancel}>
+        <Button size="sm" variant="tertiary" className="ml-auto" onPress={onCancel}>
           {m["format.cancel"]()}
         </Button>
         <Button size="sm" isDisabled={raw !== undefined && rawError} onPress={() => onApply(annotation, everyLanguage)}>
@@ -312,7 +307,7 @@ export function FormatEditor(props: {
 }
 
 export const inputClass =
-  "h-8 w-full rounded-md border border-separator bg-field px-2 text-sm text-foreground outline-none hover:border-muted/50 focus:border-focus focus:ring-2 focus:ring-focus/30";
+  "input input--full-width";
 
 function Field(props: { label: string; children: ReactNode; className?: string }) {
   return (
@@ -320,6 +315,19 @@ function Field(props: { label: string; children: ReactNode; className?: string }
       <span className="text-[11px] text-muted">{props.label}</span>
       {props.children}
     </label>
+  );
+}
+
+function Check(props: { isSelected: boolean; onChange: (selected: boolean) => void; className?: string; children: ReactNode }) {
+  return (
+    <Checkbox isSelected={props.isSelected} onChange={props.onChange} className={props.className}>
+      <Checkbox.Content>
+        <Checkbox.Control>
+          <Checkbox.Indicator />
+        </Checkbox.Control>
+        <span className="text-xs">{props.children}</span>
+      </Checkbox.Content>
+    </Checkbox>
   );
 }
 

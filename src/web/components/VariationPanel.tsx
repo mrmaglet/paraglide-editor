@@ -50,7 +50,7 @@ export function VariationPanel(props: Props) {
           {!open && <span className="ml-1 font-normal text-muted">{summary}</span>}
         </button>
       </h2>
-      <div id={`${id}-body`} hidden={!open} className="mt-1.5">
+      <div id={`${id}-body`} hidden={!open} className="mt-2">
         {locked ? (
           <p className="text-xs text-muted">{m["change.locked"]()}</p>
         ) : saved ? (
@@ -138,7 +138,7 @@ function SeveralVariations(props: Props & { bundle: Bundle }) {
   const problem = renames.some(([, to]) => !VARIABLE_NAME.test(to)) ? m["vary.need_variable"]() : clash ? m["change.taken"]({ name: clash[1] }) : undefined;
   return (
     <>
-      <div className="rounded-lg bg-surface-secondary p-3">
+      <div>
         <div className="flex flex-wrap gap-3">
           {inputs.map((input) => (
             <label key={input} className="flex w-48 flex-col gap-0.5">
@@ -275,7 +275,7 @@ function PendingChange(
       )}
       <div className="flex flex-wrap items-center gap-2">
         <p className={`mr-auto ${problem || error ? "text-danger" : "text-muted"}`}>{problem ?? error ?? m["change.pending"]()}</p>
-        <Button size="sm" variant="ghost" isDisabled={busy} onPress={onUndo}>
+        <Button size="sm" variant="tertiary" isDisabled={busy} onPress={onUndo}>
           {m["change.undo"]()}
         </Button>
         <Button ref={applyRef} size="sm" isDisabled={!result || busy} onPress={() => void apply()}>

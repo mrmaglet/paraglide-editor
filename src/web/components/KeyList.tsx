@@ -227,8 +227,8 @@ function SortMenu(props: SortProps) {
   );
   return (
     <Dropdown>
-      <Button size="sm" variant="ghost" aria-label={m["record.list_sort_label"]()} className="-ml-2 gap-1.5 px-2 text-muted">
-        <span className="btn-label text-xs font-medium tracking-wide uppercase">{m["record.list_label"]()}</span>
+      <Button size="sm" variant="tertiary" aria-label={m["record.list_sort_label"]()}>
+        <span className="btn-label">{m["record.list_label"]()}</span>
         <ArrowUpDown className="size-3.5 shrink-0" />
       </Button>
       <Dropdown.Popover placement="bottom start">
@@ -257,15 +257,14 @@ function SortMenu(props: SortProps) {
 export function Stepper(props: { position: Position | undefined; onStep: (step: -1 | 1) => void }) {
   const { position, onStep } = props;
   return (
-    <div className="ml-auto flex shrink-0 items-center">
+    <div className="ml-auto flex shrink-0 items-center gap-1">
       {position && (
         <span className="mr-1 text-xs whitespace-nowrap text-muted tabular-nums">{m["record.position"]({ index: position.index + 1, total: position.total })}</span>
       )}
       <Button
         size="sm"
-        variant="ghost"
+        variant="tertiary"
         isIconOnly
-        className="w-7"
         isDisabled={!position || position.index === 0}
         aria-label={m["record.previous"]()}
         onPress={() => onStep(-1)}
@@ -274,9 +273,8 @@ export function Stepper(props: { position: Position | undefined; onStep: (step: 
       </Button>
       <Button
         size="sm"
-        variant="ghost"
+        variant="tertiary"
         isIconOnly
-        className="w-7"
         isDisabled={!position || position.index === position.total - 1}
         aria-label={m["record.next"]()}
         onPress={() => onStep(1)}

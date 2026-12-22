@@ -91,7 +91,7 @@ export function CellEditor(props: {
         placeholder={placeholder}
         disabled={saving}
         sizeClassName="px-2 py-1.5 text-sm"
-        boxClassName="border-field-border-focus bg-field shadow-sm ring-2 ring-focus/30"
+        boxClassName="border-field-border-focus bg-field ring-2 ring-focus/30"
         onBlur={() => void commit("stay")}
         onKeyDown={(e) => {
           if (e.key === "Escape") {

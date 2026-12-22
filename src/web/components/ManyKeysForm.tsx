@@ -164,7 +164,7 @@ export function ManyKeysForm(props: CreateFormProps) {
               {error}
             </p>
           )}
-          <Button variant="ghost" onPress={onCancel}>
+          <Button variant="tertiary" onPress={onCancel}>
             {m["create.cancel"]()}
           </Button>
           <Button isDisabled={busy} onPress={() => void submit()}>
@@ -228,7 +228,7 @@ export function ManyKeysForm(props: CreateFormProps) {
                       aria-invalid={keyError ? true : undefined}
                       spellCheck={false}
                       autoComplete="off"
-                      className={`${inputClass} h-[34px] font-mono text-[13px] ${keyError ? "border-danger/60" : ""}`}
+                      className={`${inputClass} font-mono text-[13px] ${keyError ? "border-danger/60" : ""}`}
                     />
                     {keyError && <p className="mt-0.5 text-[11px] text-danger">{keyError}</p>}
                   </div>
@@ -250,7 +250,7 @@ export function ManyKeysForm(props: CreateFormProps) {
                           onKeyDown={keyDown(i, l)}
                           onPaste={paste(i, l)}
                           sizeClassName="px-2 py-1 text-sm"
-                          boxClassName={`bg-field focus-within:border-field-border-focus focus-within:ring-2 focus-within:ring-focus/30 ${textError ? "border-danger/60" : "border-separator"}`}
+                          boxClassName={`bg-field focus-within:border-field-border-focus focus-within:ring-2 focus-within:ring-focus/30 ${textError ? "border-danger/60" : "border-field-border"}`}
                         />
                         {textError && <p className="mt-0.5 text-[11px] text-danger">{textError}</p>}
                       </div>

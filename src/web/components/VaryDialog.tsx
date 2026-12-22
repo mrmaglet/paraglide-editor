@@ -174,7 +174,7 @@ export function VaryDialog(props: {
               <div>
                 <p className="mb-1.5 text-xs font-medium text-muted">{m["vary.result"]()}</p>
                 {result ? (
-                  <div className="space-y-1.5 rounded-lg bg-surface-secondary p-2.5">
+                  <div className="surface-inset space-y-1.5 rounded-lg p-2.5">
                     {locales
                       .filter((l) => result.messages[l])
                       .map((l) => {
@@ -203,7 +203,7 @@ export function VaryDialog(props: {
             </form>
           </Modal.Body>
           <Modal.Footer>
-            <Button variant="ghost" onPress={() => onOpenChange(false)}>
+            <Button variant="tertiary" onPress={() => onOpenChange(false)}>
               {m["vary.cancel"]()}
             </Button>
             <Button isDisabled={!result || busy} onPress={() => void submit()}>

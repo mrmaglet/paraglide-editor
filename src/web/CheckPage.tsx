@@ -150,7 +150,7 @@ export function CheckPage() {
             </span>
           )}
         </div>
-        <a href={editorHref()} target={EDITOR_WINDOW} className="button button--ghost button--sm">
+        <a href={editorHref()} target={EDITOR_WINDOW} className="button button--tertiary button--sm">
           <ArrowLeft className="size-3.5" />
           <span className="btn-label">{m["check.back"]()}</span>
         </a>
@@ -174,7 +174,7 @@ export function CheckPage() {
               <ToggleButton
                 key={severity}
                 size="sm"
-                className="h-7 gap-1.5 text-xs"
+                
                 isSelected={shown.has(severity)}
                 onChange={(on) => setShown(toggle(shown, severity, on))}
               >
@@ -189,7 +189,7 @@ export function CheckPage() {
                 <ToggleButton
                   key={locale}
                   size="sm"
-                  className="h-7 gap-1.5 font-mono text-xs"
+                  className="tone-secondary font-mono"
                   isSelected={!hiddenLocales.has(locale)}
                   onChange={(on) => setHiddenLocales(toggle(hiddenLocales, locale, !on))}
                 >
@@ -220,12 +220,12 @@ export function CheckPage() {
               </p>
             )}
             {notice && (
-              <p role="status" className="rounded-md bg-surface-secondary px-3 py-2 text-sm">
+              <p role="status" className="rounded-md bg-surface px-3 py-2 text-sm">
                 {notice}
               </p>
             )}
             {unused.length > 1 && (
-              <div className="flex flex-wrap items-center gap-3 rounded-lg border border-separator px-3 py-2 text-sm">
+              <div className="surface-main flex flex-wrap items-center gap-3 rounded-lg border border-separator px-3 py-2 text-sm">
                 <Warning className="size-3.5 shrink-0 text-warning" aria-hidden />
                 <span className="flex-1">{m["check.unused_summary"]({ count: unused.length })}</span>
                 <Button size="sm" variant="secondary" onPress={() => void fix(unused)} isDisabled={fixing}>
@@ -250,7 +250,7 @@ export function CheckPage() {
         )}
       </main>
 
-      <footer className="flex items-center gap-4 border-t border-separator px-4 py-1.5 text-xs text-muted">
+      <footer className="dense flex items-center gap-4 border-t border-separator px-4 py-1.5 text-xs text-muted">
         <span>{m["check.live_hint"]()}</span>
         <span className="ml-auto" />
         <ThemeToggle />
@@ -294,7 +294,7 @@ function FileTable({ report, issues }: { report: CheckReport; issues: CheckIssue
   return (
     <section>
       <h2 className="mb-2 text-sm font-semibold">{m["check.files_heading"]()}</h2>
-      <div className="overflow-hidden rounded-lg border border-separator">
+      <div className="surface-main overflow-hidden rounded-lg border border-separator">
         <table className="w-full text-sm">
           <tbody>
             {report.files.map((file) => {
@@ -359,7 +359,7 @@ function FileIssues({ file, issues, onFix }: { file: string; issues: CheckIssue[
           m["check.project_heading"]()
         )}
       </h2>
-      <ul className="divide-y divide-separator overflow-hidden rounded-lg border border-separator">
+      <ul className="surface-main divide-y divide-separator overflow-hidden rounded-lg border border-separator">
         {issues.map((issue, i) => (
           <IssueRow key={i} issue={issue} onFix={onFix} />
         ))}
@@ -409,7 +409,7 @@ function IssueRow({ issue, onFix }: { issue: CheckIssue; onFix: ((issue: CheckIs
       </div>
       <span>
         {fixable && (
-          <Button size="sm" variant="secondary" className="h-7 text-xs" onPress={() => onFix?.(issue)} isDisabled={!onFix}>
+          <Button size="sm" variant="secondary" onPress={() => onFix?.(issue)} isDisabled={!onFix}>
             {m["check.remove_unused"]({ declaration: `${issue.code === "unused_input" ? "input" : "local"} ${issue.params!["name"]}` })}
           </Button>
         )}

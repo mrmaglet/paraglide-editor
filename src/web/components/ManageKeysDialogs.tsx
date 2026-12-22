@@ -108,7 +108,7 @@ function RenameForm(props: { path: string; keys: string[]; onClose: () => void; 
         )}
       </Modal.Body>
       <Modal.Footer>
-        <Button variant="secondary" isDisabled={busy} onPress={onClose}>
+        <Button variant="tertiary" isDisabled={busy} onPress={onClose}>
           {m["manage.cancel"]()}
         </Button>
         <Button isDisabled={!!problem || unchanged || busy} onPress={() => void submit()}>
@@ -278,7 +278,7 @@ export function RemoveDialog(props: {
             )}
           </AlertDialog.Body>
           <AlertDialog.Footer>
-            <Button variant="secondary" isDisabled={busy} onPress={onClose}>
+            <Button variant="tertiary" isDisabled={busy} onPress={onClose}>
               {m["manage.cancel"]()}
             </Button>
             <Button variant="danger" isDisabled={busy || doomed.length === 0} onPress={() => void confirm()}>

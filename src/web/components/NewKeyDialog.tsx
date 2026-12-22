@@ -90,7 +90,7 @@ export function NewKeyDialog(props: {
             </AlertDialog.Header>
             <AlertDialog.Body className="text-sm">{m["create.discard_text"]()}</AlertDialog.Body>
             <AlertDialog.Footer>
-              <Button variant="secondary" onPress={() => setDiscarding(undefined)}>
+              <Button variant="tertiary" onPress={() => setDiscarding(undefined)}>
                 {m["create.keep"]()}
               </Button>
               <Button
@@ -324,7 +324,7 @@ function OneKeyForm(props: CreateFormProps & { onOpenKey: (key: string) => void 
               {error}
             </p>
           )}
-          <Button variant="ghost" onPress={onCancel}>
+          <Button variant="tertiary" onPress={onCancel}>
             {m["create.cancel"]()}
           </Button>
           <Button variant="secondary" isDisabled={busy} onPress={() => void submit(true)}>
@@ -418,7 +418,13 @@ function OneKeyForm(props: CreateFormProps & { onOpenKey: (key: string) => void 
           <h3 className="text-sm font-medium">{m["create.texts_heading"]()}</h3>
           <p className="text-xs text-muted">{m["create.texts_hint"]()}</p>
         </div>
-        <VariablesPanel entryKey={key} variables={variables} declarations={bundle.declarations} values={testValues} onValue={setTestValue} />
+        {variables.length > 0 ? (
+          <div className="surface-inset settings-group">
+            <VariablesPanel entryKey={key} variables={variables} declarations={bundle.declarations} values={testValues} onValue={setTestValue} />
+          </div>
+        ) : (
+          <p className="text-xs text-muted">{m["vars.none"]({ brace: "{" })}</p>
+        )}
         {fields.map((locale, i) => (
           <MessageField
             key={`${created.length}:${locale}`}

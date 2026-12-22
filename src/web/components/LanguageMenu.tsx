@@ -11,7 +11,7 @@ export function LanguageMenu() {
   const current = getLocale();
   return (
     <Dropdown>
-      <Button size="sm" variant="ghost" aria-label={m["language.menu_label"]()} className="h-6 gap-1 px-1.5 text-xs">
+      <Button size="sm" variant="tertiary" aria-label={m["language.menu_label"]()}>
         <Globe className="size-3.5" />
         {languageName(current)}
       </Button>

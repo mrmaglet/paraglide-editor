@@ -15,6 +15,7 @@ import { VariationPanel } from "./VariationPanel.tsx";
 import { VaryDialog } from "./VaryDialog.tsx";
 import { Stepper, type Position } from "./KeyList.tsx";
 import { Flag } from "./Flag.tsx";
+import { ShortcutHints } from "./ShortcutHints.tsx";
 import { ArrowLeft, ArrowUpDown, Braces, Check, Copy, Grip, Pencil } from "./icons.tsx";
 import { describe, getLocale, languageName, m } from "../i18n.ts";
 
@@ -183,23 +184,23 @@ export function Record(props: {
   };
 
   return (
-    <div className="min-h-0 min-w-0 flex-1 overflow-auto">
+    <div className="surface-main min-h-0 min-w-0 flex-1 overflow-auto">
       {/* Labels have no leading (like the breadcrumb), so centring the boxes centres the text. */}
-      <div className="sticky top-0 z-10 flex flex-wrap items-center gap-3 border-b border-separator bg-background/95 px-4 py-2 backdrop-blur">
+      <div className="sticky top-0 z-10 flex flex-wrap items-center gap-3 border-b border-separator bg-surface px-4 py-2">
         {!besidePanel && (
-          <Button size="sm" variant="ghost" onPress={onClose}>
+          <Button size="sm" variant="tertiary" onPress={onClose}>
             <ArrowLeft className="size-3.5" />
             <span className="btn-label">{m["record.back"]()}</span>
           </Button>
         )}
         <KeyPath segments={segments} onScope={onScope} />
         <CopyKey entryKey={entry.key} />
-        <Button size="sm" variant="ghost" isIconOnly className="size-7 min-w-0" aria-label={m["manage.rename_label"]({ path: entry.key })} onPress={onRename}>
+        <Button size="sm" variant="tertiary" isIconOnly aria-label={m["manage.rename_label"]({ path: entry.key })} onPress={onRename}>
           <Pencil className="size-3.5" />
         </Button>
         {entry.source && <span className="font-mono text-xs text-muted">{entry.source}</span>}
         <div className="ml-auto flex items-center gap-3">
-          <ToggleButton size="sm" className="h-7 gap-1.5 text-xs" isSelected={showJson} onChange={setShowJson} aria-label={m["record.json_hint"]()}>
+          <ToggleButton size="sm" className="tone-secondary" isSelected={showJson} onChange={setShowJson} aria-label={m["record.json_hint"]()}>
             <Braces className="size-3.5" />
             <span className="btn-label">{m["record.json_label"]()}</span>
           </ToggleButton>
@@ -208,11 +209,14 @@ export function Record(props: {
         </div>
       </div>
 
-      <div ref={formRef} className="mx-auto flex max-w-4xl flex-col gap-5 px-4 py-6">
+      <div ref={formRef} className="mx-auto flex max-w-4xl flex-col gap-6 px-4 py-6">
         {!besidePanel && !position && <p className="rounded-md bg-surface-secondary px-3 py-2 text-xs text-muted">{m["record.not_in_list"]()}</p>}
         {snippetsError && <p className="text-xs text-danger">{describe(snippetsError)}</p>}
-        <VariationPanel entry={entry} baseLocale={baseLocale} variables={variables} testValues={testValues} onChange={changeEverywhere} onVary={() => setVaryOpen(true)} />
-        <VariablesPanel entryKey={entry.key} variables={variables} declarations={entry.declarations} values={testValues} onValue={setTestValue} />
+        {/* First what applies to the key in every language, then a card per language. */}
+        <div className="surface-inset settings-group">
+          <VariationPanel entry={entry} baseLocale={baseLocale} variables={variables} testValues={testValues} onChange={changeEverywhere} onVary={() => setVaryOpen(true)} />
+          <VariablesPanel entryKey={entry.key} variables={variables} declarations={entry.declarations} values={testValues} onValue={setTestValue} />
+        </div>
         {fields.map((locale) => (
           <div
             key={locale}
@@ -277,13 +281,13 @@ export function Record(props: {
                 <Grip className="size-3.5" />
               </span>
             }
+            footer={snippets?.[locale] && <JsonSnippet snippet={snippets[locale]} />}
           />
-          {snippets?.[locale] && <JsonSnippet snippet={snippets[locale]} />}
           </div>
         ))}
 
         {hiddenLocales.length > 0 && (
-          <div className="flex flex-wrap items-center gap-1.5 border-t border-separator pt-4 text-xs text-muted">
+          <div className="dense flex flex-wrap items-center gap-1.5 border-t border-separator pt-4 text-xs text-muted">
             <span className="mr-1">{m["record.hidden_locales"]()}</span>
             {hiddenLocales.map((locale) => (
               <button
@@ -291,7 +295,7 @@ export function Record(props: {
                 type="button"
                 onClick={() => onShowLocale(locale)}
                 title={m["record.show_locale"]({ language: languageName(locale) })}
-                className="inline-flex items-center gap-1.5 rounded-full border border-separator px-2 py-0.5 font-mono hover:bg-default hover:text-foreground"
+                className="button button--tertiary button--sm font-mono"
               >
                 <Flag locale={locale} className="opacity-60" />
                 {locale}
@@ -323,7 +327,7 @@ function SortMenu(props: { sort: RecordSort; onSort: (sort: RecordSort) => void;
   };
   return (
     <Dropdown>
-      <Button size="sm" variant="ghost" aria-label={m["record.sort_label"]()}>
+      <Button size="sm" variant="tertiary" aria-label={m["record.sort_label"]()}>
         <ArrowUpDown className="size-3.5" />
         <span className="btn-label">{labels[sort]}</span>
       </Button>
@@ -414,27 +418,14 @@ function CopyKey(props: { entryKey: string }) {
 /** Footer hints while a record is open. */
 export function RecordHints(props: { besidePanel: boolean }) {
   return (
-    <>
-      <Kbd>
-        <Kbd.Content>Enter</Kbd.Content>
-      </Kbd>{" "}
-      {m["record.hint_save"]()} ·{" "}
-      <Kbd>
-        <Kbd.Content>Shift+Enter</Kbd.Content>
-      </Kbd>{" "}
-      {m["footer.hint_newline"]()} ·{" "}
-      <Kbd>
-        <Kbd.Content>Alt+↑↓</Kbd.Content>
-      </Kbd>{" "}
-      {m["record.hint_step"]()} ·{" "}
-      <Kbd>
-        <Kbd.Content>Alt+Shift+↑↓</Kbd.Content>
-      </Kbd>{" "}
-      {m["record.hint_move"]()} ·{" "}
-      <Kbd>
-        <Kbd.Content>Esc</Kbd.Content>
-      </Kbd>{" "}
-      {props.besidePanel ? m["record.hint_panel"]() : m["record.hint_back"]()}
-    </>
+    <ShortcutHints
+      hints={[
+        ["Enter", m["record.hint_save"]()],
+        ["Shift+Enter", m["footer.hint_newline"]()],
+        ["Alt+↑↓", m["record.hint_step"]()],
+        ["Alt+Shift+↑↓", m["record.hint_move"]()],
+        ["Esc", props.besidePanel ? m["record.hint_panel"]() : m["record.hint_back"]()],
+      ]}
+    />
   );
 }

@@ -1,7 +1,7 @@
 import { useCallback, useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import { flushSync } from "react-dom";
-import { Breadcrumbs, Button, Kbd, SearchField, Spinner, ToggleButton, ToggleButtonGroup, Tooltip } from "@heroui/react";
+import { Breadcrumbs, Button, Kbd, SearchField, Spinner, Tabs, ToggleButton, ToggleButtonGroup, Tooltip } from "@heroui/react";
 import {
   buildTree,
   compileQuery,
@@ -24,6 +24,7 @@ import { Grid, type GridRow } from "./components/Grid.tsx";
 import { PanelResizer, KEY_WIDTH_DEFAULT, SIDEBAR_WIDTH_DEFAULT } from "./components/PanelResizer.tsx";
 import { KeyList } from "./components/KeyList.tsx";
 import { Record, RecordHints } from "./components/Record.tsx";
+import { ShortcutHints } from "./components/ShortcutHints.tsx";
 import { Sidebar } from "./components/Sidebar.tsx";
 import { LanguageMenu } from "./components/LanguageMenu.tsx";
 import { FilesDialog } from "./components/FilesDialog.tsx";
@@ -430,7 +431,7 @@ export function App() {
 
   // No keys to show, in either view.
   const emptyState = onlyInSubfolders ? (
-    <div className="grid flex-1 place-items-center p-8 text-center text-muted">
+    <div className="surface-main grid flex-1 place-items-center p-8 text-center text-muted">
       <div>
         <p className="mb-3">{m["empty.only_in_subfolders"]()}</p>
         <Button variant="secondary" size="sm" onPress={() => setView({ recursive: true })}>
@@ -439,7 +440,7 @@ export function App() {
       </div>
     </div>
   ) : (
-    <div className="grid flex-1 place-items-center p-8 text-center text-muted">
+    <div className="surface-main grid flex-1 place-items-center p-8 text-center text-muted">
       <div>
         <p className="mb-3">{catalog.entries.length ? m["empty.no_match"]() : m["create.no_keys"]()}</p>
         <div className="flex flex-wrap justify-center gap-2">
@@ -511,11 +512,11 @@ export function App() {
         </ToggleButtonGroup>
 
         <div className="ml-auto flex items-center gap-1.5" aria-label={m["header.visible_locales"]()}>
-          <a href={CHECK_PATH} className="button button--ghost button--sm" title={m["check.open_hint"]()}>
+          <a href={CHECK_PATH} className="button button--secondary button--sm" title={m["check.open_hint"]()}>
             <ListChecks className="size-3.5" />
             <span className="btn-label">{m["check.open"]()}</span>
           </a>
-          <Button size="sm" variant="ghost" onPress={() => setFilesOpen(true)} className="mr-1">
+          <Button size="sm" variant="secondary" onPress={() => setFilesOpen(true)} className="mr-1">
             <Folder className="size-3.5" />
             <span className="btn-label">{m["header.files"]()}</span>
           </Button>
@@ -525,34 +526,25 @@ export function App() {
               const others = catalog.locales.filter((l) => l !== catalog.baseLocale);
               const allShown = others.every((l) => !view.hidden.includes(l));
               const noneShown = others.every((l) => view.hidden.includes(l));
-              const shortcut = (active: boolean) =>
-                `h-7 min-w-0 px-2 text-xs ${active ? "bg-default font-medium text-foreground" : "text-muted"}`;
               return (
-                <div className="flex items-center text-xs" role="group" aria-label={m["header.visible_locales"]()}>
-                  <Button
-                    size="sm"
-                    variant="ghost"
-                    className={shortcut(allShown)}
-                    aria-pressed={allShown}
-                    aria-label={m["header.show_all_hint"]()}
-                    onPress={() => setView({ hidden: [] })}
-                  >
+                <ToggleButtonGroup
+                  aria-label={m["header.visible_locales"]()}
+                  selectionMode="single"
+                  disallowEmptySelection
+                  selectedKeys={allShown ? ["all"] : noneShown ? ["none"] : []}
+                  onSelectionChange={(keys) => {
+                    const [first] = [...keys];
+                    if (first) setView({ hidden: first === "all" ? [] : others });
+                  }}
+                  size="sm"
+                >
+                  <ToggleButton id="all" className="tone-secondary" aria-label={m["header.show_all_hint"]()}>
                     <span className="btn-label">{m["header.show_all_locales"]()}</span>
-                  </Button>
-                  <span className="text-muted" aria-hidden>
-                    /
-                  </span>
-                  <Button
-                    size="sm"
-                    variant="ghost"
-                    className={shortcut(noneShown)}
-                    aria-pressed={noneShown}
-                    aria-label={m["header.hide_all_hint"]()}
-                    onPress={() => setView({ hidden: others })}
-                  >
+                  </ToggleButton>
+                  <ToggleButton id="none" className="tone-secondary" aria-label={m["header.hide_all_hint"]()}>
                     <span className="btn-label">{m["header.hide_all_locales"]()}</span>
-                  </Button>
-                </div>
+                  </ToggleButton>
+                </ToggleButtonGroup>
               );
             })()}
           {/* The base language first, whatever the column order. */}
@@ -570,7 +562,7 @@ export function App() {
                     hidden: selected ? view.hidden.filter((l) => l !== locale) : [...view.hidden, locale],
                   })
                 }
-                className="group gap-1.5 font-mono"
+                className="tone-secondary group font-mono"
               >
                 {/* The flag dims with the label: for the base language and for hidden ones. */}
                 <Flag locale={locale} className={isBase || !shown ? "opacity-50" : undefined} />
@@ -602,7 +594,7 @@ export function App() {
           className={`hidden shrink-0 justify-end overflow-clip md:flex ${resizingSidebar ? "" : "transition-[width] duration-200 ease-out motion-reduce:transition-none"}`}
           style={{ width: sidebarOpen ? sidebarWidth : 0 }}
         >
-          <div style={{ width: sidebarWidth }} className="shrink-0 border-r border-separator bg-background-secondary">
+          <div style={{ width: sidebarWidth }} className="shrink-0 border-r border-separator">
             <Sidebar
               tree={tree}
               scope={view.scope}
@@ -640,29 +632,29 @@ export function App() {
                 aria-keyshortcuts="Control+B Meta+B"
                 aria-label={m["tree.show_panel"]()}
                 title={`${m["tree.show_panel"]()} (Ctrl+B)`}
-                className="-mx-1 hidden size-7 shrink-0 place-items-center rounded text-muted hover:bg-default hover:text-foreground md:grid"
+                className="button button--tertiary button--sm button--icon-only max-md:hidden"
                 onClick={toggleSidebar}
               >
                 <PanelLeft className="size-4" />
               </button>
             )}
-            <ToggleButtonGroup
-              aria-label={m["toolbar.view_label"]()}
-              selectionMode="single"
-              disallowEmptySelection
-              selectedKeys={[keyPanel ? "panel" : "table"]}
-              size="sm"
-            >
-              {/* Pressed while it is the choice, it goes from an open key back to the table. */}
-              <ToggleButton id="table" className="h-7 gap-1.5 text-xs" onPress={showTable}>
-                <TableView className="size-3.5" />
-                <span className="btn-label">{m["toolbar.view_table"]()}</span>
-              </ToggleButton>
-              <ToggleButton id="panel" className="h-7 gap-1.5 text-xs" onPress={showPanel}>
-                <KeyPanelView className="size-3.5" />
-                <span className="btn-label">{m["toolbar.view_panel"]()}</span>
-              </ToggleButton>
-            </ToggleButtonGroup>
+            <Tabs selectedKey={keyPanel ? "panel" : "table"} onSelectionChange={(id) => (id === "panel" ? showPanel() : showTable())}>
+              <Tabs.ListContainer>
+                <Tabs.List aria-label={m["toolbar.view_label"]()}>
+                  {/* Pressed while it is the choice, it goes from an open key back to the table. */}
+                  <Tabs.Tab id="table" onPress={() => !keyPanel && record && showTable()}>
+                    <TableView className="size-3.5" />
+                    <span className="btn-label">{m["toolbar.view_table"]()}</span>
+                    <Tabs.Indicator />
+                  </Tabs.Tab>
+                  <Tabs.Tab id="panel">
+                    <KeyPanelView className="size-3.5" />
+                    <span className="btn-label">{m["toolbar.view_panel"]()}</span>
+                    <Tabs.Indicator />
+                  </Tabs.Tab>
+                </Tabs.List>
+              </Tabs.ListContainer>
+            </Tabs>
             <Breadcrumbs onAction={(key) => openFolder(String(key) === "__root" ? "" : String(key))}>
               <Breadcrumbs.Item id="__root">{m["tree.all_keys"]()}</Breadcrumbs.Item>
               {scopeSegments.map((segment, i) => {
@@ -676,7 +668,7 @@ export function App() {
               })}
             </Breadcrumbs>
             {openableNamespace && (
-              <Button size="sm" variant="ghost" onPress={openNamespace}>
+              <Button size="sm" variant="secondary" onPress={openNamespace}>
                 <span className="btn-label">{m["toolbar.open_as_folder"]({ namespace: openableNamespace })}</span>
                 <Kbd className="ml-1">
                   <Kbd.Content>Enter</Kbd.Content>
@@ -688,7 +680,7 @@ export function App() {
                 {groupFilters.map(({ path, column, value }) => (
                   <span
                     key={`${path}:${column}`}
-                    className="inline-flex items-center gap-1 rounded-full border border-separator bg-surface-secondary py-0.5 pr-1 pl-2.5 text-xs"
+                    className="inline-flex items-center gap-1 rounded-full border border-accent/30 bg-accent-soft py-0.5 pr-1 pl-2.5 text-xs"
                   >
                     <span className="text-muted">{m["toolbar.group_filter_in"]()}</span>
                     <span className="font-mono">{path || m["grid.root_level"]()}</span>
@@ -710,19 +702,19 @@ export function App() {
                   </span>
                 ))}
                 {groupFilters.length > 1 && (
-                  <Button size="sm" variant="ghost" className="h-6 min-w-0 px-2 text-xs" onPress={() => browse({ groups: {} })}>
+                  <Button size="sm" variant="tertiary" onPress={() => browse({ groups: {} })}>
                     <span className="btn-label">{m["toolbar.clear_group_filters"]()}</span>
                   </Button>
                 )}
               </div>
             )}
-            <Button size="sm" className="ml-auto h-7 text-xs" onPress={() => addIn(here)} aria-keyshortcuts="n">
+            <Button size="sm" className="ml-auto" onPress={() => addIn(here)} aria-keyshortcuts="n">
               <Plus className="size-3.5" />
               <span className="btn-label">{m["create.add"]()}</span>
             </Button>
             <ToggleButton
               size="sm"
-              className="h-7 text-xs"
+              className="tone-secondary"
               isSelected={view.grouped}
               onChange={(grouped) => browse({ grouped })}
             >
@@ -855,7 +847,7 @@ export function App() {
         </main>
       </div>
 
-      <footer className="flex items-center gap-4 border-t border-separator px-4 py-1.5 text-xs text-muted">
+      <footer className="dense flex items-center gap-3 border-t border-separator px-4 py-1.5 text-xs text-muted">
         <span className="flex items-center gap-1.5">
           <span
             className={`size-2 rounded-full ${
@@ -866,7 +858,7 @@ export function App() {
         </span>
         <button
           type="button"
-          className="inline-flex items-center gap-1 rounded px-1 hover:bg-default hover:text-foreground"
+          className="button button--tertiary button--sm"
           title={m["footer.reload_hint"]()}
           aria-disabled={reloading}
           onClick={() => {
@@ -884,41 +876,22 @@ export function App() {
           {keyPanel || record ? (
             <RecordHints besidePanel={keyPanel} />
           ) : (
-            <>
-          <Kbd>
-            <Kbd.Content>Enter</Kbd.Content>
-          </Kbd>{" "}
-          {m["footer.hint_save"]()} ·{" "}
-          <Kbd>
-            <Kbd.Content>Tab</Kbd.Content>
-          </Kbd>{" "}
-          {m["footer.hint_tab"]()} ·{" "}
-          <Kbd>
-            <Kbd.Content>Shift+Enter</Kbd.Content>
-          </Kbd>{" "}
-          {m["footer.hint_newline"]()} ·{" "}
-          <Kbd>
-            <Kbd.Content>Esc</Kbd.Content>
-          </Kbd>{" "}
-          {m["footer.hint_cancel"]()} ·{" "}
-          <Kbd>
-            <Kbd.Content>F</Kbd.Content>
-          </Kbd>{" "}
-          {m["footer.hint_filter_group"]()} ·{" "}
-          <Kbd>
-            <Kbd.Content>Alt+Enter</Kbd.Content>
-          </Kbd>{" "}
-          {m["footer.hint_open_record"]()} ·{" "}
-          <Kbd>
-            <Kbd.Content>N</Kbd.Content>
-          </Kbd>{" "}
-          {m["footer.hint_new_key"]()}
-            </>
+            <ShortcutHints
+              hints={[
+                ["Enter", m["footer.hint_save"]()],
+                ["Tab", m["footer.hint_tab"]()],
+                ["Shift+Enter", m["footer.hint_newline"]()],
+                ["Esc", m["footer.hint_cancel"]()],
+                ["F", m["footer.hint_filter_group"]()],
+                ["Alt+Enter", m["footer.hint_open_record"]()],
+                ["N", m["footer.hint_new_key"]()],
+              ]}
+            />
           )}
         </span>
         <button
           type="button"
-          className="rounded px-1 font-mono hover:bg-default hover:text-foreground"
+          className="button button--tertiary button--sm"
           title={catalog.files.join("\n")}
           onClick={() => setFilesOpen(true)}
         >
@@ -987,7 +960,7 @@ function SyntaxHelp() {
   return (
     <Tooltip delay={200} closeDelay={0}>
       <Tooltip.Trigger
-        className="-ml-1.5 inline-flex size-6 cursor-help items-center justify-center rounded-full border border-separator text-xs text-muted hover:text-foreground"
+        className="-ml-1.5 inline-flex size-6 cursor-help items-center justify-center rounded-full bg-default text-xs text-default-foreground hover:bg-default-hover"
         aria-label={m["syntax_help.title"]()}
       >
         ?

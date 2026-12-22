@@ -26,7 +26,7 @@ export function ThemeToggle() {
       type="button"
       aria-label={label}
       title={label}
-      className="grid size-6 shrink-0 place-items-center rounded hover:bg-default hover:text-foreground"
+      className="button button--tertiary button--sm button--icon-only shrink-0"
       onClick={() => {
         const next = !dark;
         if (next === matchMedia("(prefers-color-scheme: dark)").matches) localStorage.removeItem(STORAGE_KEY);

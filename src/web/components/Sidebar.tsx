@@ -62,7 +62,7 @@ export function Sidebar(props: {
           aria-keyshortcuts="Control+B Meta+B"
           aria-label={m["tree.hide_panel"]()}
           title={`${m["tree.hide_panel"]()} (Ctrl+B)`}
-          className="grid size-7 shrink-0 place-items-center rounded text-muted hover:bg-default hover:text-foreground"
+          className="button button--tertiary button--sm button--icon-only shrink-0"
           onClick={onHide}
         >
           <PanelLeft className="size-4" />
@@ -70,9 +70,9 @@ export function Sidebar(props: {
       </div>
       <div className="px-2 pb-2">
         <SearchField aria-label={m["tree.filter_label"]()} value={filterText} onChange={setFilterText} className="w-full">
-          <SearchField.Group className="h-8">
+          <SearchField.Group>
             <SearchField.SearchIcon />
-            <SearchField.Input placeholder={m["tree.filter_placeholder"]()} className="text-sm" />
+            <SearchField.Input placeholder={m["tree.filter_placeholder"]()} />
             <SearchField.ClearButton />
           </SearchField.Group>
         </SearchField>

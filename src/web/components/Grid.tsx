@@ -12,6 +12,7 @@ import { cellDraft } from "./MessageField.tsx";
 import { Check, Lock, Search, Warning } from "./icons.tsx";
 import { AddAtKeyMenu, AddInButton, CopyKeyButton, useKeyMenu } from "./KeyActions.tsx";
 import { Flag } from "./Flag.tsx";
+import { inputClass } from "./FormatEditor.tsx";
 
 const WIDTH_MIN = 120;
 const WIDTH_STEP = 16;
@@ -175,7 +176,7 @@ export function Grid(props: {
   const virtualizer = useVirtualizer({
     count: rows.length,
     getScrollElement: () => scrollRef.current,
-    estimateSize: (i) => (rows[i]?.type === "group" ? 34 : 52),
+    estimateSize: (i) => (rows[i]?.type === "group" ? 33 : 37),
     overscan: 12,
     getItemKey: (i) => {
       const row = rows[i]!;
@@ -324,9 +325,9 @@ export function Grid(props: {
   const gridStyle: CSSProperties = { gridTemplateColumns: columns };
 
   return (
-    <div ref={scrollRef} className="min-h-0 flex-1 overflow-auto" role="grid" aria-rowcount={rows.length + 2}>
+    <div ref={scrollRef} className="surface-main min-h-0 flex-1 overflow-auto" role="grid" aria-rowcount={rows.length + 2}>
       <div className="min-w-fit">
-        <div className="sticky top-0 z-20 border-b border-separator bg-background-secondary/95 text-xs font-medium text-muted backdrop-blur">
+        <div className="sticky top-0 z-20 border-b border-separator surface-inset text-xs font-medium text-muted">
         <div role="row" className="grid" style={gridStyle}>
           {flat ? (
             <SortHeader column="key" label={m["grid.full_key"]()} sort={sort ?? { column: "key", dir: "asc" }} onSort={onSort} onResize={(w) => setWidth("key", w)}>
@@ -455,7 +456,7 @@ export function Grid(props: {
                 ref={virtualizer.measureElement}
                 data-index={item.index}
                 role="row"
-                className={`absolute inset-x-0 top-0 grid border-b border-separator hover:bg-surface-secondary/40 ${fresh === entry.key ? "row-fresh" : ""}`}
+                className={`absolute inset-x-0 top-0 grid border-b border-separator hover:bg-surface-secondary ${fresh === entry.key ? "row-fresh" : ""}`}
                 onAnimationEnd={(e) => e.animationName === "row-fresh" && setFresh(undefined)}
                 onContextMenu={keyMenu({ kind: "key", path: entry.key })}
                 style={{ ...style, ...gridStyle }}
@@ -482,7 +483,7 @@ export function Grid(props: {
                     setEditing({ key: next.key, locale: next.locale, ...(variant !== undefined ? { variant } : {}) });
                   };
                   return (
-                    <div key={locale} role="gridcell" className="min-w-0 px-1.5 py-1.5">
+                    <div key={locale} role="gridcell" className="min-w-0 px-1.5 py-0.5">
                       {isEditing && variants && editing.variant !== undefined && variants.variants[editing.variant] ? (
                         <VariantsEditor
                           entry={entry}
@@ -578,7 +579,7 @@ function GroupHeader(props: {
     />
   );
   return (
-    <div className="group/header grid border-b border-separator bg-surface-secondary text-xs" style={gridStyle}>
+    <div className="surface-inset group/header grid border-b border-separator text-xs" style={gridStyle}>
       <div role="rowheader" className="flex min-w-0 items-center gap-1 py-1 pr-1.5 pl-3">
         <div className="flex min-w-0 shrink items-center gap-1 overflow-hidden whitespace-nowrap">
           {segments.length === 0 ? (
@@ -632,7 +633,7 @@ export function FilterField(props: {
   const { column, value, label, onChange, onLeave } = props;
   return (
     <div className="relative flex items-center">
-      <Search className={`pointer-events-none absolute left-2 size-3.5 ${value ? "text-accent" : "text-muted/60"}`} />
+      <Search className={`pointer-events-none absolute left-2 z-10 size-3.5 ${value ? "text-accent" : "text-muted"}`} />
       <input
         type="search"
         data-column-filter={column}
@@ -653,9 +654,7 @@ export function FilterField(props: {
         title={label}
         spellCheck={false}
         autoComplete="off"
-        className={`h-7 w-full rounded-md border pr-6 pl-7 font-mono text-xs font-normal text-foreground outline-none placeholder:font-sans placeholder:text-muted/60 focus:border-focus focus:bg-background [&::-webkit-search-cancel-button]:hidden ${
-          value ? "border-accent bg-background" : "border-separator bg-background/60 hover:bg-background"
-        }`}
+        className={`${inputClass} h-7 pr-6 pl-7 font-mono text-xs font-normal placeholder:font-sans [&::-webkit-search-cancel-button]:hidden ${value ? "border-accent" : ""}`}
       />
       {value && (
         <button
@@ -695,7 +694,7 @@ function ColumnFilter(props: {
   return (
     <div className={`relative flex items-center ${wide ? "min-w-0" : "shrink-0"}`}>
       <Search
-        className={`pointer-events-none absolute left-1.5 size-3.5 ${value ? "text-accent" : "text-muted/70"}`}
+        className={`pointer-events-none absolute left-1.5 z-10 size-3.5 ${value ? "text-accent" : "text-muted"}`}
       />
       <input
         type="search"
@@ -720,10 +719,10 @@ function ColumnFilter(props: {
         title={label}
         spellCheck={false}
         autoComplete="off"
-        className={`h-6 max-w-full rounded-md border pl-6 font-mono text-xs outline-none transition-[width,background-color,border-color] duration-150 placeholder:font-sans focus:border-focus focus:bg-background [&::-webkit-search-cancel-button]:hidden ${
+        className={`h-6 max-w-full rounded-md border bg-field pl-6 font-mono text-xs outline-none transition-[width,border-color] duration-150 placeholder:font-sans focus:border-focus [&::-webkit-search-cancel-button]:hidden ${
           value
-            ? `${open} border-accent bg-background pr-6`
-            : `w-6 cursor-pointer border-transparent bg-transparent pr-1 placeholder:text-transparent ${opens} hover:border-separator hover:bg-background hover:placeholder:text-muted/60 focus:cursor-text focus:placeholder:text-muted/60`
+            ? `${open} border-accent pr-6`
+            : `w-6 cursor-pointer border-field-border pr-0 placeholder:text-transparent ${opens} hover:placeholder:text-muted focus:cursor-text focus:placeholder:text-muted`
         }`}
       />
       {value && (
@@ -824,7 +823,7 @@ function SortButton(props: { label: string; dir: "asc" | "desc" | undefined; onP
 function KeyCell(props: { entryKey: string; full: boolean; source: string | undefined; onOpen: () => void; onAdd: (path: string) => void }) {
   const { entryKey, full, source, onOpen, onAdd } = props;
   return (
-    <div role="rowheader" className="group flex min-w-0 items-start gap-1 px-3 py-3">
+    <div role="rowheader" className="group flex min-w-0 items-start gap-1 px-3 py-2">
       <button
         type="button"
         tabIndex={-1}
@@ -887,7 +886,7 @@ function CellView(props: {
     onKeyDown,
     onClick: () => onEdit(),
     className:
-      "block min-h-9 w-full rounded-md px-2 py-1.5 text-left text-sm leading-relaxed outline-none focus-visible:ring-2 focus-visible:ring-focus",
+      "block min-h-8 w-full rounded-md px-2 py-1 text-left text-sm leading-relaxed outline-none focus-visible:ring-2 focus-visible:ring-focus",
   };
 
   const warnings = [

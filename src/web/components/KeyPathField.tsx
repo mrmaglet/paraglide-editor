@@ -93,7 +93,7 @@ export function KeyPathField(props: {
         spellCheck={false}
         autoComplete="off"
         autoCapitalize="off"
-        className={`${inputClass} h-10 px-3 font-mono ${invalid ? "border-danger/60" : ""}`}
+        className={`${inputClass} font-mono ${invalid ? "border-danger/60" : ""}`}
       />
       {items.length > 0 && (
         <div

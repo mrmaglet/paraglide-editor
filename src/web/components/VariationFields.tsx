@@ -65,7 +65,7 @@ export function VariationFields(props: {
               kindRefs.current[next]?.focus();
             }}
             className={`flex flex-col justify-start rounded-lg border p-2.5 text-left outline-none transition-colors focus-visible:ring-2 focus-visible:ring-focus ${
-              variation.kind === k.id ? "border-accent bg-accent-soft/50 ring-1 ring-accent" : "border-separator hover:bg-default/60"
+              variation.kind === k.id ? "border-accent bg-accent-soft/50 ring-1 ring-accent" : "border-separator bg-surface hover:bg-default/60"
             }`}
           >
             <div className="text-sm font-medium">{k.title}</div>
@@ -74,7 +74,7 @@ export function VariationFields(props: {
         ))}
       </div>
       {variation.kind !== "plain" && (
-        <div className="mt-2 rounded-lg bg-surface-secondary p-3">
+        <div className="mt-3">
           <div className="flex flex-wrap items-start gap-3">
             <div className="w-48">
               <label htmlFor={`${id}-variable`} className="mb-0.5 block text-[11px] text-muted">

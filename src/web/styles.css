@@ -3,6 +3,145 @@
 
 @source "./";
 
+/* == Theme ==
+   Every colour of the app is set here, as HeroUI tokens; the rest is HeroUI's default.
+   - Frame (header, sidebar, toolbars, footer): --background, light grey.
+   - Main area (table, form, lists): `surface-main`, white.
+   - Boxes inside the main area: `surface-inset`, light grey.
+   - Primary (--accent): main tasks and navigation. Secondary (--secondary): secondary tasks and view settings.
+   - Markings use HeroUI's soft status colours. */
+:root {
+  --background: oklch(0.955 0.004 264);
+  --surface-secondary: oklch(0.968 0.003 264);
+  --default: oklch(0.905 0.007 264);
+  --border: oklch(0.87 0.007 264);
+  --separator: oklch(0.9 0.006 264);
+
+  --secondary: oklch(0.52 0.085 205);
+  --secondary-hover: color-mix(in oklab, var(--secondary) 90%, var(--white) 10%);
+  --secondary-soft: color-mix(in oklab, var(--secondary) 14%, transparent);
+  --secondary-soft-hover: color-mix(in oklab, var(--secondary) 22%, transparent);
+  --secondary-soft-foreground: color-mix(in oklab, var(--secondary) 80%, var(--foreground) 20%);
+
+  /* Fields are always filled and outlined: --surface on grey, --field-on-surface on white. */
+  --field-border-width: 1px;
+  --field-border: var(--border);
+  --field-shadow: 0 0 #0000;
+  --field-on-surface: oklch(0.965 0.004 264);
+}
+.dark {
+  --background: oklch(0.155 0.005 285.8);
+  --surface-secondary: oklch(0.257 0.0037 286.14);
+  --default: oklch(0.31 0.008 286);
+  --border: oklch(0.36 0.008 286);
+  --separator: oklch(0.29 0.006 286);
+
+  --secondary: oklch(0.75 0.095 205);
+  --secondary-soft: color-mix(in oklab, var(--secondary) 20%, transparent);
+  --secondary-soft-hover: color-mix(in oklab, var(--secondary) 28%, transparent);
+  --secondary-soft-foreground: color-mix(in oklab, var(--secondary) 70%, var(--foreground) 30%);
+
+  --field-on-surface: oklch(0.27 0.005 286);
+}
+
+/* The field colour follows the surface. The derived tokens are repeated, as
+   HeroUI computes them once on :root, and are opaque here. */
+:root,
+.dark,
+.surface-inset {
+  --field-background: var(--surface);
+}
+.surface-main,
+.modal__dialog,
+.alert-dialog__dialog,
+.popover {
+  --field-background: var(--field-on-surface);
+}
+:root,
+.dark,
+.surface-inset,
+.surface-main,
+.modal__dialog,
+.alert-dialog__dialog,
+.popover {
+  --field-focus: var(--field-background);
+  --field-hover: color-mix(in oklab, var(--field-background) 98%, var(--field-foreground) 2%);
+}
+
+@layer components {
+  .surface-main {
+    @apply bg-surface;
+  }
+  .surface-inset {
+    @apply bg-surface-secondary;
+  }
+
+  /* What applies to a key as a whole: one box, its sections divided by lines. With `surface-inset`. */
+  .settings-group {
+    @apply divide-y divide-separator rounded-xl border border-separator empty:hidden;
+  }
+  .settings-group > section {
+    @apply px-4 py-3;
+  }
+
+  /* HeroUI 3 has no secondary colour of its own: its secondary button is grey. */
+  .button--secondary {
+    --button-bg: var(--secondary-soft);
+    --button-bg-hover: var(--secondary-soft-hover);
+    --button-bg-pressed: var(--secondary-soft-hover);
+    --button-fg: var(--secondary-soft-foreground);
+  }
+  .toggle-button.tone-secondary {
+    --toggle-button-bg-selected: var(--secondary-soft);
+    --toggle-button-bg-selected-hover: var(--secondary-soft-hover);
+    --toggle-button-bg-selected-pressed: var(--secondary-soft-hover);
+    --toggle-button-fg-selected: var(--secondary-soft-foreground);
+  }
+  .switch.tone-secondary {
+    --switch-control-bg-checked: var(--secondary);
+    --switch-control-bg-checked-hover: var(--secondary-hover);
+  }
+
+  /* == Compact ==
+     Nor does it have a compact mode: one step smaller everywhere, set here and
+     not per use. `dense` is a further step, for bars and rows of small buttons. */
+  .button--md {
+    @apply h-8 px-3.5;
+  }
+  .button--sm,
+  .toggle-button--sm {
+    @apply h-7 gap-1.5 px-2.5 text-xs;
+  }
+  .button--icon-only.button--sm {
+    @apply w-7 px-0;
+  }
+  .dense :is(.button--sm, .toggle-button--sm) {
+    @apply h-6 gap-1 px-2;
+  }
+  .dense .button--icon-only.button--sm {
+    @apply w-6 px-0;
+  }
+  .tabs__list {
+    @apply p-0.5;
+  }
+  .tabs__tab {
+    @apply h-6 gap-1.5 px-3 text-xs whitespace-nowrap;
+  }
+  .search-field__group,
+  .input {
+    @apply h-8;
+  }
+  .input {
+    @apply px-2.5 py-1;
+  }
+  .dense .input {
+    @apply h-7;
+  }
+  .kbd {
+    @apply h-[1.125rem] rounded-sm px-1 text-[11px];
+  }
+}
+
 html,
 body,
 #root {
@@ -29,10 +168,6 @@ body {
 }
 .error-token {
   @apply rounded bg-danger-soft px-0.5 text-danger underline decoration-wavy;
-}
-/* The preview: the panel with the test values, and the result under each text. */
-.preview-surface {
-  @apply border-accent/25 bg-accent-soft/30;
 }
 /* The value put in for a placeholder in a preview. */
 .preview-value {
@@ -72,26 +207,6 @@ body {
 }
 .breadcrumbs .breadcrumbs__separator {
   align-self: center;
-}
-
-/* View settings: grey instead of the accent. Off is an outline and on is filled,
-   as the default off track all but vanishes against the page. */
-.setting-switch {
-  --switch-control-bg: transparent;
-  --switch-control-bg-hover: color-mix(in oklab, var(--muted), transparent 85%);
-  --switch-control-bg-checked: var(--muted);
-  --switch-control-bg-checked-hover: color-mix(in oklab, var(--muted), var(--foreground) 20%);
-}
-/* Not a box-shadow, which is the focus ring, nor a border, which would move the thumb. */
-.setting-switch .switch__control::before {
-  content: "";
-  @apply pointer-events-none absolute inset-0 rounded-[inherit] border border-muted;
-}
-.setting-switch .switch__thumb {
-  @apply bg-muted shadow-none;
-}
-.setting-switch[data-selected="true"] .switch__thumb {
-  @apply bg-background;
 }
 
 /* Button labels: centre the capitals, not the font's line box, in which system

@@ -21,7 +21,7 @@ export function Pager(props: {
   const to = size ? Math.min(total, page * size) : total;
 
   return (
-    <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-separator px-4 py-1.5 text-xs text-muted">
+    <div className="dense flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-separator px-4 py-1.5 text-xs text-muted">
       <div className="flex items-center gap-2">
         <span id="page-size-label">{m["pages.size_label"]()}</span>
         <ToggleButtonGroup
@@ -36,7 +36,7 @@ export function Pager(props: {
           size="sm"
         >
           {PAGE_SIZES.map((n) => (
-            <ToggleButton key={n} id={String(n)} className="h-6 px-2 text-xs tabular-nums">
+            <ToggleButton key={n} id={String(n)} className="tone-secondary tabular-nums">
               {n === 0 ? m["pages.all"]() : number(n)}
             </ToggleButton>
           ))}

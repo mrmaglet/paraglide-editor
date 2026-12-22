@@ -124,7 +124,7 @@ export function FilesDialog(props: { isOpen: boolean; onOpenChange: (open: boole
                           {several && (
                             <Button
                               size="sm"
-                              variant="ghost"
+                              variant="danger-soft"
                               className="ml-auto"
                               isDisabled={busy}
                               onPress={() => void run({ action: "remove_pattern", pattern: p })}
@@ -255,7 +255,7 @@ export function FilesDialog(props: { isOpen: boolean; onOpenChange: (open: boole
             )}
           </Modal.Body>
           <Modal.Footer>
-            <Button variant="secondary" slot="close">
+            <Button variant="tertiary" slot="close">
               {m["files.close"]()}
             </Button>
           </Modal.Footer>
@@ -329,7 +329,7 @@ function RemoveLocaleDialog(props: {
             )}
           </AlertDialog.Body>
           <AlertDialog.Footer>
-            <Button variant="secondary" isDisabled={busy} onPress={props.onCancel}>
+            <Button variant="tertiary" isDisabled={busy} onPress={props.onCancel}>
               {m["files.cancel"]()}
             </Button>
             <Button variant="danger" isDisabled={busy} onPress={props.onConfirm}>
