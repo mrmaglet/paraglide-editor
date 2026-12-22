@@ -29,6 +29,9 @@ export default defineConfig({
     // Flags stay separate files, fetched only for the languages shown,
     // instead of ~280 data URLs inlined into the bundle.
     assetsInlineLimit: (file) => (file.includes("flag-icons") ? false : undefined),
+    // The app is served from localhost, so one ~1 MB bundle loads instantly and
+    // code splitting would only add complexity. Warn only if it grows a lot.
+    chunkSizeWarningLimit: 2000,
   },
   server: {
     // Not Vite's default 5173, so paraglide-editor runs next to other projects' dev servers.

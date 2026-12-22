@@ -6,16 +6,26 @@ paraglide-editor is a web GUI that runs locally in your project. Every key is a 
 
 > Unofficial community tool. Not affiliated with or endorsed by Paraglide JS, inlang or General Translation.
 
-![The paraglide-editor table: one row per key, one column per language, with a missing German text highlighted](docs/screenshots/table.png)
+![The paraglide-editor table: one row per key, one column per language, with a missing German text highlighted](https://raw.githubusercontent.com/mrmaglet/paraglide-editor/main/docs/screenshots/table.png)
 
 ## Quick start
 
-You need Node.js 22 or later and a project that already uses Paraglide. Install from GitHub (prebuilt, no build step):
+You need Node.js 22 or later and a project that already uses Paraglide.
+
+Try it without installing, from your project folder:
 
 ```sh
-npm i -D github:mrmaglet/paraglide-editor#dist
+npx paraglide-editor
+```
+
+Or install it as a dev dependency:
+
+```sh
+npm i -D paraglide-editor
 # or
-bun add -d github:mrmaglet/paraglide-editor#dist
+pnpm add -D paraglide-editor
+# or
+bun add -d paraglide-editor
 ```
 
 Add a script to your `package.json`:
@@ -32,7 +42,7 @@ Run it, and your browser opens:
 npm run translations
 ```
 
-> **Coming soon to npm:** `npm i -D paraglide-editor`, or `npx paraglide-editor` without installing.
+To try the latest unreleased version from `main`, install the prebuilt `dist` branch from GitHub: `npm i -D github:mrmaglet/paraglide-editor#dist`.
 
 ## Configuration
 
@@ -68,7 +78,7 @@ Paths are relative to the folder that contains `project.inlang`. The files must 
 
 You can also do this in the GUI. **Files** shows what is linked, suggests message files it finds in your project, and adds or removes languages:
 
-![The Files dialog, with linked files per language and a suggested file to link](docs/screenshots/files.png)
+![The Files dialog, with linked files per language and a suggested file to link](https://raw.githubusercontent.com/mrmaglet/paraglide-editor/main/docs/screenshots/files.png)
 
 ### Your inlang project is somewhere else
 
@@ -113,39 +123,39 @@ npm run translations -- --project apps/web/project.inlang
 - **Live reload.** Picks up changes from git or your editor.
 - **Light and dark.** Follows your system. The interface is in English and Swedish.
 
-The [guide](docs/guide.md) covers search, adding keys, message syntax and variants in detail.
+The [guide](https://github.com/mrmaglet/paraglide-editor/blob/main/docs/guide.md) covers search, adding keys, message syntax and variants in detail.
 
 ## Screenshots
 
 ### Browse keys in a panel
 
-![The key panel: a list of keys on the left and the open key with all its languages beside it](docs/screenshots/panel.png)
+![The key panel: a list of keys on the left and the open key with all its languages beside it](https://raw.githubusercontent.com/mrmaglet/paraglide-editor/main/docs/screenshots/panel.png)
 
 ### Full page: one key, every language
 
 With `count` set to 3, English uses its general form and Polish its "few" form.
 
-![A key opened as a full page, with English and Polish plural forms and a preview](docs/screenshots/form.png)
+![A key opened as a full page, with English and Polish plural forms and a preview](https://raw.githubusercontent.com/mrmaglet/paraglide-editor/main/docs/screenshots/form.png)
 
 ### Sort and filter
 
-![Keys filtered on "account" and sorted by the English text](docs/screenshots/sort-filter.png)
+![Keys filtered on "account" and sorted by the English text](https://raw.githubusercontent.com/mrmaglet/paraglide-editor/main/docs/screenshots/sort-filter.png)
 
 ### Find what's missing
 
-![Only the keys that lack a translation, with the gaps highlighted](docs/screenshots/missing.png)
+![Only the keys that lack a translation, with the gaps highlighted](https://raw.githubusercontent.com/mrmaglet/paraglide-editor/main/docs/screenshots/missing.png)
 
 ### Prices, dates and units
 
-![Formatting a variable as a price, with the result in four languages](docs/screenshots/format.png)
+![Formatting a variable as a price, with the result in four languages](https://raw.githubusercontent.com/mrmaglet/paraglide-editor/main/docs/screenshots/format.png)
 
 ### Plurals for every language
 
-![The Vary dialog, showing which plural forms each language gets](docs/screenshots/vary.png)
+![The Vary dialog, showing which plural forms each language gets](https://raw.githubusercontent.com/mrmaglet/paraglide-editor/main/docs/screenshots/vary.png)
 
 ### Dark mode
 
-![The table in dark mode](docs/screenshots/table-dark.png)
+![The table in dark mode](https://raw.githubusercontent.com/mrmaglet/paraglide-editor/main/docs/screenshots/table-dark.png)
 
 ## Good to know
 
@@ -167,4 +177,4 @@ bun run build
 
 ## License
 
-[MIT](LICENSE)
+[MIT](https://github.com/mrmaglet/paraglide-editor/blob/main/LICENSE)
