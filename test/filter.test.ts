@@ -1,4 +1,4 @@
-import { describe, expect, test } from "bun:test";
+import { describe, expect, test } from "vitest";
 import { buildTree, compareKeys, compileQuery, entryIssues, filterTree, groupByParent, inScope, matchesQuery, parseQuery, sortEntries } from "../src/shared/filter.ts";
 import type { Entry } from "../src/shared/types.ts";
 

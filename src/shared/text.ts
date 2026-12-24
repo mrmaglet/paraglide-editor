@@ -47,11 +47,11 @@ export type TextSyntaxCode = "unclosed" | "unopened" | "invalid_variable" | "inv
 
 /** A malformed message. `code` and `text` let the UI show a translated explanation. */
 export class TextSyntaxError extends Error {
-  constructor(
-    readonly code: TextSyntaxCode,
-    /** The offending placeholder, e.g. "{två ord}". */
-    readonly text?: string,
-  ) {
+  readonly code: TextSyntaxCode;
+  /** The offending placeholder, e.g. "{två ord}". */
+  readonly text?: string;
+
+  constructor(code: TextSyntaxCode, text?: string) {
     super(
       code === "unclosed"
         ? "A { has no matching }. Write \\{ for a literal brace."
@@ -63,6 +63,8 @@ export class TextSyntaxError extends Error {
               ? `${text} is not a valid placeholder. Write {name} or {name: function option=value}.`
               : `${text} is not valid markup. Write {#tag}…{/tag} or {#tag/}.`,
     );
+    this.code = code;
+    this.text = text;
   }
 }
 

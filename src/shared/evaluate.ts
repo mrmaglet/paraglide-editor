@@ -35,11 +35,15 @@ const BOOLEAN_OPTIONS = new Set(["useGrouping", "hour12"]);
 class Evaluator {
   #cache = new Map<string, unknown>();
   error: string | undefined;
-  constructor(
-    readonly declarations: Declaration[],
-    readonly inputs: Record<string, unknown>,
-    readonly locale: string,
-  ) {}
+  readonly declarations: Declaration[];
+  readonly inputs: Record<string, unknown>;
+  readonly locale: string;
+
+  constructor(declarations: Declaration[], inputs: Record<string, unknown>, locale: string) {
+    this.declarations = declarations;
+    this.inputs = inputs;
+    this.locale = locale;
+  }
 
   /** A variable's value: an input, or a derived variable computed from one. */
   value(name: string, depth = 0): unknown {

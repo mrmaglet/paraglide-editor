@@ -1,4 +1,4 @@
-import { describe, expect, test } from "bun:test";
+import { describe, expect, test } from "vitest";
 import { findMessage } from "../src/shared/json.ts";
 
 describe("findMessage", () => {

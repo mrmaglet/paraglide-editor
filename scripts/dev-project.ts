@@ -1,12 +1,12 @@
 /**
- * Prepares the throwaway project that `bun run dev` edits: a copy of example/
+ * Prepares the throwaway project that `npm run dev` edits: a copy of example/
  * in .dev/example (gitignored), so the committed example stays untouched.
  * The copy is kept between runs; pass --reset to start over from example/.
  */
 import fs from "node:fs";
 import path from "node:path";
 
-const root = path.join(import.meta.dir, "..");
+const root = path.join(import.meta.dirname, "..");
 const source = path.join(root, "example");
 const target = path.join(root, ".dev", "example");
 

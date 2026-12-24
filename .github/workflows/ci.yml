@@ -10,16 +10,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      - uses: oven-sh/setup-bun@v2
       - uses: actions/setup-node@v5
         with:
           node-version: 22
+          cache: npm
 
-      - run: bun install --frozen-lockfile
-      - run: bun run typecheck
-      - run: bun test
-      # Build with Node (not Bun) to make sure the published package works under npx.
-      - run: bun run build
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
 
       - name: Smoke test the built CLI under Node
         run: |

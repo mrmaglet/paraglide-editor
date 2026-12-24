@@ -3,7 +3,7 @@
  * paraglide-editor and then checks the JSON files on disk. Needs network on first run
  * (inlang loads its plugins from jsDelivr).
  */
-import { afterEach, beforeEach, describe, expect, test } from "bun:test";
+import { afterEach, beforeEach, describe, expect, test } from "vitest";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -15,8 +15,8 @@ import { shape, toCreate } from "../src/shared/create.ts";
 import { changeVariation, entryBundle, readVariation } from "../src/shared/revise.ts";
 import type { SetupAction } from "../src/shared/types.ts";
 
-const EXAMPLE = path.join(import.meta.dir, "..", "example");
-const REPO_PRETTIER = path.join(import.meta.dir, "..", "node_modules", "prettier");
+const EXAMPLE = path.join(import.meta.dirname, "..", "example");
+const REPO_PRETTIER = path.join(import.meta.dirname, "..", "node_modules", "prettier");
 
 let dir: string;
 let store: ProjectStore;

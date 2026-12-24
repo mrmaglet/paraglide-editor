@@ -17,14 +17,20 @@ type Match =
 
 /** A request the user can fix; `code` and `params` let the UI translate it. */
 export class UserError extends Error {
-  constructor(
-    readonly code: Exclude<ErrorCode, "unclosed" | "unopened" | "invalid_variable" | "invalid_expression" | "invalid_markup" | "internal">,
-    message: string,
-    readonly params: Record<string, string> = {},
-  ) {
+  readonly code: UserErrorCode;
+  readonly params: Record<string, string>;
+
+  constructor(code: UserErrorCode, message: string, params: Record<string, string> = {}) {
     super(message);
+    this.code = code;
+    this.params = params;
   }
 }
+
+type UserErrorCode = Exclude<
+  ErrorCode,
+  "unclosed" | "unopened" | "invalid_variable" | "invalid_expression" | "invalid_markup" | "internal"
+>;
 
 /**
  * One set of message files (one pathPattern), loaded as its own inlang project.

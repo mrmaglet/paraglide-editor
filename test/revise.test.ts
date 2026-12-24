@@ -1,4 +1,4 @@
-import { describe, expect, test } from "bun:test";
+import { describe, expect, test } from "vitest";
 import { shape, type Variation } from "../src/shared/create.ts";
 import { declarationToText, makePlural, makeSelect, plainDraft, type Bundle } from "../src/shared/message.ts";
 import { changeVariation, readVariation, renameVariable } from "../src/shared/revise.ts";

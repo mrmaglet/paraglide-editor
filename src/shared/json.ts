@@ -106,8 +106,11 @@ export type JsonSyntaxError = { reason: JsonSyntaxReason; at: number; found?: st
 export type JsonParseResult = { ok: true; value: JsonNode } | { ok: false; error: JsonSyntaxError };
 
 class Stop extends Error {
-  constructor(readonly error: JsonSyntaxError) {
+  readonly error: JsonSyntaxError;
+
+  constructor(error: JsonSyntaxError) {
     super(error.reason);
+    this.error = error;
   }
 }
 

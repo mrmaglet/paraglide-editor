@@ -1,7 +1,6 @@
 # Keeps a prebuilt copy of the package on the `dist` branch, so paraglide-editor can be
 # installed straight from GitHub without a build step:
 #   npm i -D github:mrmaglet/paraglide-editor#dist
-#   bun add -d github:mrmaglet/paraglide-editor#dist
 name: dist branch
 
 on:
@@ -21,14 +20,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      - uses: oven-sh/setup-bun@v2
       - uses: actions/setup-node@v5
         with:
           node-version: 22
+          cache: npm
 
-      - run: bun install --frozen-lockfile
-      - run: bun test
-      - run: bun run build
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
 
       - name: Commit the build to the dist branch
         env:

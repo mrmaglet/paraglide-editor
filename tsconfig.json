@@ -14,7 +14,8 @@
     "isolatedModules": true,
     "skipLibCheck": true,
     "noEmit": true,
-    "types": ["node", "bun", "vite/client"]
+    "erasableSyntaxOnly": true,
+    "types": ["node", "vite/client"]
   },
-  "include": ["src", "test", "vite.config.ts"]
+  "include": ["src", "test", "scripts", "vite.config.ts", "vite.cli.config.ts", "vitest.config.ts"]
 }

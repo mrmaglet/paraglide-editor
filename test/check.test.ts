@@ -1,4 +1,4 @@
-import { describe, expect, test } from "bun:test";
+import { describe, expect, test } from "vitest";
 import { parseJson, positionOf } from "../src/shared/json.ts";
 import { checkProject, parseDeclaration, type CheckIssue } from "../src/shared/check.ts";
 

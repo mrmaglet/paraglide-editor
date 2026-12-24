@@ -1,4 +1,4 @@
-import { describe, expect, test } from "bun:test";
+import { describe, expect, test } from "vitest";
 import { patternToText, patternVariables, textToPattern, tokenize } from "../src/shared/text.ts";
 import {
   addExact,

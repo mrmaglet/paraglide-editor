@@ -28,16 +28,17 @@
     "gui"
   ],
   "scripts": {
-    "dev": "bun run --parallel dev:server dev:web",
-    "dev:server": "bun scripts/dev-project.ts && bun --watch src/cli.ts --project .dev/example --port 4748 --no-open",
-    "dev:reset": "bun scripts/dev-project.ts --reset",
+    "dev": "concurrently -n server,web -c blue,green \"npm:dev:server\" \"npm:dev:web\"",
+    "dev:server": "node scripts/dev-project.ts && node --watch src/cli.ts --project .dev/example --port 4748 --no-open",
+    "dev:reset": "node scripts/dev-project.ts --reset",
     "dev:web": "vite",
     "i18n:compile": "paraglide-js compile --project ./project.inlang --outdir ./src/web/paraglide",
     "build": "vite build && vite build --config vite.cli.config.ts && chmod +x dist/cli.js",
     "start": "node dist/cli.js",
     "typecheck": "paraglide-js compile --project ./project.inlang --outdir ./src/web/paraglide && tsc",
-    "test": "bun test",
-    "prepack": "vite build && vite build --config vite.cli.config.ts && chmod +x dist/cli.js"
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prepack": "npm run build"
   },
   "dependencies": {
     "@inlang/sdk": "^4.3.2"
@@ -49,11 +50,11 @@
     "@internationalized/date": "^3.12.4",
     "@tailwindcss/vite": "^4",
     "@tanstack/react-virtual": "^3.14.32",
-    "@types/bun": "^1.4.5",
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6",
+    "concurrently": "^10.1.0",
     "flag-icons": "^7.7.0",
     "prettier": "^3.10.2",
     "react": "^19",
@@ -62,6 +63,7 @@
     "react-dom": "^19",
     "tailwindcss": "^4",
     "typescript": "^7",
-    "vite": "^8"
+    "vite": "^8",
+    "vitest": "^5.1.2"
   }
 }

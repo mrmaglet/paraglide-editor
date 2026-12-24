@@ -11,12 +11,13 @@ export { m, getLocale, locales, setLocale, type Locale };
 export type Problem = { code: string; params?: Record<string, string>; message: string };
 
 export class ApiError extends Error implements Problem {
-  constructor(
-    readonly code: string,
-    message: string,
-    readonly params: Record<string, string> = {},
-  ) {
+  readonly code: string;
+  readonly params: Record<string, string>;
+
+  constructor(code: string, message: string, params: Record<string, string> = {}) {
     super(message);
+    this.code = code;
+    this.params = params;
   }
 }
 

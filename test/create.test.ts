@@ -1,4 +1,4 @@
-import { describe, expect, test } from "bun:test";
+import { describe, expect, test } from "vitest";
 import { checkKey, guessInput, indexKeys, keyFromText, nearestSource, normalizeKey, parsePaste, remember, renameInText, revary, shape, suggestFolders, toCreate, type Variation } from "../src/shared/create.ts";
 import { plainDraft, type Bundle } from "../src/shared/message.ts";
 
