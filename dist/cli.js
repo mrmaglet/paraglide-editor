@@ -18,6 +18,7 @@ var OPTION = /^[\p{L}_][\p{L}\p{N}_:.-]*$/u;
 /** A malformed message. `code` and `text` let the UI show a translated explanation. */
 var TextSyntaxError = class extends Error {
 	code;
+	/** The offending placeholder, e.g. "{två ord}". */
 	text;
 	constructor(code, text) {
 		super(code === "unclosed" ? "A { has no matching }. Write \\{ for a literal brace." : code === "unopened" ? "A } has no matching {. Write \\} for a literal brace." : code === "invalid_variable" ? `${text} is not a valid variable name. Write \\{ for a literal brace.` : code === "invalid_expression" ? `${text} is not a valid placeholder. Write {name} or {name: function option=value}.` : `${text} is not valid markup. Write {#tag}…{/tag} or {#tag/}.`);
@@ -2713,7 +2714,7 @@ function isLocalRequest(req) {
 function serveStatic(webDir, pathname, res) {
 	if (!webDir || !fs.existsSync(path.join(webDir, "index.html"))) {
 		res.writeHead(200, { "content-type": "text/plain; charset=utf-8" });
-		res.end("paraglide-editor: the UI is not built. Run `bun run build`, or `bun run dev` for development.\n");
+		res.end("paraglide-editor: the UI is not built. Run `npm run build`, or `npm run dev` for development.\n");
 		return;
 	}
 	const requested = path.normalize(path.join(webDir, decodeURIComponent(pathname)));

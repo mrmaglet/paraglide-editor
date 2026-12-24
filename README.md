@@ -12,23 +12,27 @@ paraglide-editor is a web GUI that runs locally in your project. Every key is a 
 
 You need Node.js 22 or later and a project that already uses Paraglide.
 
-Try it without installing, from your project folder:
+Run it from your project folder, and your browser opens:
 
 ```sh
 npx paraglide-editor
+# or
+bunx paraglide-editor
+# or
+pnpm dlx paraglide-editor
 ```
 
-Or install it as a dev dependency:
+To keep the same version for the whole team, install it as a dev dependency. The same commands then use the installed version:
 
 ```sh
 npm i -D paraglide-editor
 # or
-pnpm add -D paraglide-editor
-# or
 bun add -d paraglide-editor
+# or
+pnpm add -D paraglide-editor
 ```
 
-Add a script to your `package.json`:
+If you want a shorter command, add a script to your `package.json`:
 
 ```json
 "scripts": {
@@ -36,11 +40,7 @@ Add a script to your `package.json`:
 }
 ```
 
-Run it, and your browser opens:
-
-```sh
-npm run translations
-```
+Then start it with `npm run translations` or `bun run translations`.
 
 To try the latest unreleased version from `main`, install the prebuilt `dist` branch from GitHub: `npm i -D github:mrmaglet/paraglide-editor#dist`.
 
@@ -85,7 +85,7 @@ You can also do this in the GUI. **Files** shows what is linked, suggests messag
 paraglide-editor finds any `*.inlang` folder in the current folder or up to four levels below. If there are several, as in a monorepo, point to the one you want:
 
 ```sh
-npm run translations -- --project apps/web/project.inlang
+npx paraglide-editor --project apps/web/project.inlang
 ```
 
 | Option | |
@@ -164,16 +164,18 @@ With `count` set to 3, English uses its general form and Polish its "few" form.
 
 ## Development
 
+Requires Node 22.18 or later, which runs the TypeScript sources directly (type stripping).
+
 ```sh
-bun install
-bun run dev        # editor with hot reload, working on a copy of ./example
-bun run dev:reset  # start over from ./example
-bun test
-bun run typecheck
-bun run build
+npm install
+npm run dev        # editor with hot reload, working on a copy of ./example
+npm run dev:reset  # start over from ./example
+npm test           # vitest; npm run test:watch to rerun on changes
+npm run typecheck
+npm run build
 ```
 
-`bun run dev` edits a gitignored copy of `example/`, so the committed example stays untouched.
+`npm run dev` edits a gitignored copy of `example/`, so the committed example stays untouched.
 
 ## License
 
