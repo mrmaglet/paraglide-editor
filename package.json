@@ -1,6 +1,6 @@
 {
   "name": "paraglide-editor",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Local web GUI for editing Paraglide JS / inlang translations in a searchable table",
   "license": "MIT",
   "type": "module",
